@@ -1,0 +1,21 @@
+output_dir = "versionen"
+files_cache = "./+libs"
+
+[sources]
+include = ["*.pde"]
+
+[zip]
+create = true
+
+# Include a default .gitignore in all projects
+[[files]]
+name = ".gitignore"
+source = "./+libs/.gitignore"
+
+
+# Include a default package.bluej in all projects
+# Modules may define their own package.bluej in the files section
+# and overwrite this one.
+[[files]]
+name = "package.bluej"
+source = "./+libs/package.bluej"

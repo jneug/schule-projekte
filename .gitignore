@@ -1,6 +1,11 @@
-Versionen/
-_lib/
+# binary libraries
 lib/
+libs/
++libs/
+
+# platform dependent build specific files
+.env
+versionen/
 
 
 # Compiled class file
