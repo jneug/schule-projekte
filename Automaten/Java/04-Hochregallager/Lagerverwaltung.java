@@ -1,5 +1,7 @@
 import view.Hochregallager;
 
+import java.util.Scanner;
+
 public class Lagerverwaltung {
 
     public static void main( String[] args ) {
@@ -14,27 +16,33 @@ public class Lagerverwaltung {
 
     public Lagerverwaltung() {
         this.lager = new Hochregallager();
-        this.tokenlist = new List<>();
 
-        String[] boxen = new String[]{
-            "#C7", "#D5"
-        };
-        for( String boxCode: boxen ) {
-            lager.newBox(boxCode);
+        try( Scanner input = new Scanner(System.in) ) {
+            while( true ) {
+                System.out.print("Box-Label eingeben (quit zum Beenden): ");
+                String boxCode = input.nextLine();
+                if( boxCode.equalsIgnoreCase("QUIT") ) {
+                    break;
+                } else {
+                    this.tokenlist = new List<>();
 
-            if( !scanne(boxCode) ) {
-                System.out.println("Fehler bei der lexikalischen Analyse:");
-                System.out.println(fehler);
-                return;
+                    if( !scanne(boxCode) ) {
+                        System.out.println("Fehler bei der lexikalischen Analyse:");
+                        System.out.println(fehler);
+                        continue;
+                    }
+
+                    if( !parse() ) {
+                        System.out.println("Fehler bei der syntaktischen Analyse:");
+                        System.out.println(fehler);
+                        continue;
+                    }
+
+                    System.out.printf("Box %s wird eingelagert. Bitte warten.\n", boxCode);
+                    lager.newBox(boxCode);
+                    run();
+                }
             }
-
-            if( !parse() ) {
-                System.out.println("Fehler bei der syntaktischen Analyse:");
-                System.out.println(fehler);
-                return;
-            }
-
-            run();
         }
     }
 
@@ -84,7 +92,7 @@ public class Lagerverwaltung {
                     lager.moveCraneUp();
                     *aufg*/
                     //ml*
-                    for( ;fach > 0; fach -= 1 ) {
+                    for( ; fach > 0; fach -= 1 ) {
                         lager.moveCraneRight();
                     }
                     //*ml

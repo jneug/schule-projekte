@@ -1,0 +1,5 @@
+project_root = "../../.."
+
+[[files]]
+name = "+libs/zeichenmaschine.jar"
+source = "https://git.ngb.schule/ngb/zeichenmaschine/releases/download/v0.0.34-SNAPSHOT/zeichenmaschine-0.0.34-SNAPSHOT.jar"

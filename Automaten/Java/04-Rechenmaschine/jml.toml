@@ -1,0 +1,5 @@
+project_root = "../../.."
+
+[[files]]
+name = "List.java"
+source = "../../../Abiturklassen/Java/List.java"

@@ -32,10 +32,10 @@ public class Lager extends DrawingLayer {
             this.text(letters.charAt(i) + "", ABSTAND, HEIGHT - ABSTAND - i * LAGERPLATZ_HOEHE - BASIS_HOEHE - LAGERPLATZ_HOEHE * .5, EAST);
         }
 
-        for( int i = 0; i < FAECHER+1; i++ ) {
+        for( int i = 0; i < FAECHER + 1; i++ ) {
             Vector fach = getKoordinatenVonFach(1, i + 1, SOUTHWEST);
             this.rect(fach.getX(), fach.getY(), PFOSTEN_BREITE, EBENEN * LAGERPLATZ_HOEHE, SOUTHEAST);
-            this.text((i+1) + "", fach.getX() + LAGERPLATZ_BREITE / 2, ABSTAND, CENTER);
+            this.text((i + 1) + "", fach.getX() + LAGERPLATZ_BREITE / 2, ABSTAND, CENTER);
         }
     }
 

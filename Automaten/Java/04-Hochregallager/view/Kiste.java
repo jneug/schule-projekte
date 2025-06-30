@@ -3,6 +3,7 @@ package view;
 import schule.ngb.zm.Color;
 import schule.ngb.zm.Constants;
 import schule.ngb.zm.shapes.Rectangle;
+import schule.ngb.zm.shapes.Shape;
 import schule.ngb.zm.shapes.ShapeGroup;
 import schule.ngb.zm.shapes.Text;
 
@@ -12,21 +13,40 @@ public class Kiste extends ShapeGroup {
 
     private String code;
 
-    public Kiste( String pCode, double x, double y) {
+    private Shape box;
+    private Text text;
+
+
+    public Kiste( String pCode, double x, double y ) {
         super(x, y);
         this.setAnchor(CENTER);
 
         code = pCode;
 
-        Rectangle r = new Rectangle(0, 0, WIDTH, HEIGHT);
-        r.setFillColor(Constants.randomNiceColor());
-        r.setStrokeColor(0);
-//        r.setAnchor(CENTER);
-        add(r);
+        this.fillColor = Constants.randomNiceColor();
+        this.strokeColor =  new Color(0);
 
-        Text t = new Text(WIDTH/2,HEIGHT/2, code);
-        t.setAnchor(CENTER);
-        add(t);
+        this.box = new Rectangle(0, 0, WIDTH, HEIGHT);
+        this.box.setFillColor(fillColor);
+        this.box.setStrokeColor(strokeColor);
+        add(this.box);
+
+        this.text = new Text(WIDTH / 2, HEIGHT / 2, code);
+        this.text.setFontColor(strokeColor);
+        this.text.setAnchor(CENTER);
+        add(this.text);
     }
 
+    @Override
+    public void setStrokeColor( Color color ) {
+        super.setStrokeColor(color);
+        this.box.setStrokeColor(color);
+        this.text.setFontColor(color);
+    }
+
+    @Override
+    public void setFillColor( Color color ) {
+        super.setFillColor(color);
+        this.box.setFillColor(color);
+    }
 }

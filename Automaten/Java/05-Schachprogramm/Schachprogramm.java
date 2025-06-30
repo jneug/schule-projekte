@@ -2,9 +2,7 @@ import view.Schachbrett;
 
 import java.util.Scanner;
 
-/**
- * Hauptklasse des Projekts
- */
+
 public class Schachprogramm {
 
     public static void main( String[] args ) {
@@ -29,15 +27,15 @@ public class Schachprogramm {
 
             compile(eingabe);
 
-            brett.bewegeFigur(4, 2, 4, 3);
-            brett.bewegeFigur(5, 7, 5, 6);
-            brett.bewegeFigur(4, 3, 4, 4);
-            brett.bewegeFigur(4, 7, 4, 6);
-            brett.bewegeFigur(5, 2, 5, 3);
-            brett.bewegeFigur(4, 6, 4, 5);
-            brett.bewegeFigur(6, 1, 2, 5);
-            brett.bewegeFigur(3, 7, 3, 6);
-            brett.bewegeFigur(2, 5, 1, 4);
+//            brett.bewegeFigur(4, 2, 4, 3);
+//            brett.bewegeFigur(5, 7, 5, 6);
+//            brett.bewegeFigur(4, 3, 4, 4);
+//            brett.bewegeFigur(4, 7, 4, 6);
+//            brett.bewegeFigur(5, 2, 5, 3);
+//            brett.bewegeFigur(4, 6, 4, 5);
+//            brett.bewegeFigur(6, 1, 2, 5);
+//            brett.bewegeFigur(3, 7, 3, 6);
+//            brett.bewegeFigur(2, 5, 1, 4);
         }
     }
 

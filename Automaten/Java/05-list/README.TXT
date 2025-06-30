@@ -1,4 +1,4 @@
- 04 Rechenmaschine
+ 04 Brainfuck
 ===================
 
 Autor: J. Neugebauer

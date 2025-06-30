@@ -56,18 +56,23 @@ public class Rechenmaschine {
     public boolean scanne( String pEingabe ) {
         char[] eingabe = pEingabe.toCharArray();
 
+        // Zustand des Automaten
         int state = 0;
+        // Token, dass aktuelle erstellt wird
         String currentToken = "";
 
+        //
         for( char buchstabe: eingabe ) {
             switch( state ) {
                 case 0:
                     switch( buchstabe ) {
+                        // Zustand q0, Eingabe 0
                         case '0':
                             tokenlist.append(new Token("OPERAND", "0"));
                             state = 2;
                             break;
 
+                        // Zustand q2, Eingabe 1..9
                         case '1':
                         case '2':
                         case '3':
