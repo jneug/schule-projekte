@@ -1,0 +1,43 @@
+project_root = "../../.."
+
+[sources]
+exclude = ["terra.db"]
+
+[[files]]
+name = "+libs/sqlite-jdbc.jar"
+source = "https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.50.1.0/sqlite-jdbc-3.50.1.0.jar"
+checksum = "8549557320440887e9ff8dc6ef01cb78f88066d2b1209fb6423f7ad299873ff6"
+checksum_method = "sha256"
+
+[[files]]
+name = "List.java"
+source = "../../../Abiturklassen/Java/List.java"
+
+[[files]]
+name = "Queue.java"
+source = "../../../Abiturklassen/Java/Queue.java"
+
+[[files]]
+name = "DatabaseConnector.java"
+source = "../../../Abiturklassen/Java/DatabaseConnector.java"
+
+[[files]]
+name = "QueryResult.java"
+source = "../../../Abiturklassen/Java/QueryResult.java"
+
+[[files]]
+name = "terra.sql"
+source = "https://terra.sachsen.schule/terra2023.sql"
+
+[[files]]
+name = "mysql2sqlite"
+source = "https://raw.githubusercontent.com/dumblob/mysql2sqlite/refs/heads/master/mysql2sqlite"
+
+[[hooks.post]]
+name = "Create database file"
+command = "mysql2sqlite data/terra.sql | sqlite3 terra.db"
+quiet = true  # surpress warnings from the import
+
+[[hooks.post]]
+name = "Cleanup project directory"
+command = "rm mysql2sqlite; rm terra.sql"

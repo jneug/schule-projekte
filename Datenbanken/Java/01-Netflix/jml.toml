@@ -1,0 +1,31 @@
+project_root = "../../.."
+
+[[files]]
+name = "+libs/sqlite-jdbc.jar"
+source = "https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.50.1.0/sqlite-jdbc-3.50.1.0.jar"
+checksum = "8549557320440887e9ff8dc6ef01cb78f88066d2b1209fb6423f7ad299873ff6"
+checksum_method = "sha256"
+
+[[files]]
+name = "netflix.db"
+source = "https://github.com/lerocha/netflixdb/releases/latest/download/netflixdb.sqlite"
+
+[[files]]
+name = "netflix-erd.png"
+source = "https://raw.githubusercontent.com/lerocha/netflixdb/refs/heads/main/src/main/resources/images/database.png"
+
+[[files]]
+name = "List.java"
+source = "../../../Abiturklassen/Java/List.java"
+
+[[files]]
+name = "Queue.java"
+source = "../../../Abiturklassen/Java/Queue.java"
+
+[[files]]
+name = "DatabaseConnector.java"
+source = "../../../Abiturklassen/Java/DatabaseConnector.java"
+
+[[files]]
+name = "QueryResult.java"
+source = "../../../Abiturklassen/Java/QueryResult.java"
