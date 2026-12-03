@@ -12,7 +12,7 @@ source = "https://github.com/lerocha/netflixdb/releases/latest/download/netflixd
 
 [[files]]
 name = "netflix-erd.png"
-source = "https://raw.githubusercontent.com/lerocha/netflixdb/refs/heads/main/src/main/resources/images/database.png"
+source = "https://raw.githubusercontent.com/lerocha/netflixdb/refs/heads/SubnetCalculator/src/SubnetCalculator/resources/images/database.png"
 
 [[files]]
 name = "List.java"

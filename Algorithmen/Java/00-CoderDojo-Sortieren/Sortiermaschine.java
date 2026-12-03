@@ -83,6 +83,47 @@ public class Sortiermaschine {
     }
 
     /**
+     * Sortiert ein Array mit dem Quicksort Algorithmus.
+     * @param zahlen
+     * @return Das sortierte Array.
+     */
+    public int[] quicksortArray( int[] zahlen ) {
+        //ml*
+        zahlen = quicksortArray(zahlen, 0, zahlen.length - 1);
+        //*ml
+        return zahlen;
+    }
+
+    //ml*
+    public int[] quicksortArray( int[] zahlen, int start, int end ) {
+        if( start < end ) {
+            // Teilen
+            int pivot = end, left = start, right = end;
+            while( left < right ) {
+                if( zahlen[left] < zahlen[pivot] ) {
+                    left += 1;
+                } else if( zahlen[right] >= zahlen[pivot] ) {
+                    right -= 1;
+                } else {
+                    int tmp = zahlen[left];
+                    zahlen[left] = zahlen[right];
+                    zahlen[right] = tmp;
+                }
+            }
+            int tmp = zahlen[right];
+            zahlen[right] = zahlen[pivot];
+            zahlen[pivot] = tmp;
+
+            pivot = right;
+
+            zahlen = quicksortArray(zahlen, start, pivot - 1);
+            zahlen = quicksortArray(zahlen, pivot + 1, end);
+        }
+        return zahlen;
+    }
+    //*ml
+
+    /**
      * Sortiert eine Liste mit dem Insertionsort Algorithmus.
      * Tipp: Nutze eine weitere Liste zur Hilfe. Entferne das erste Element
      * aus der unsortierten Liste und sortiere es passend in der neuen Liste ein.
